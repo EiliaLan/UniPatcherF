@@ -64,6 +64,8 @@
                 <data android:pathPattern=".*\\.XD"/>
                 <data android:pathPattern=".*\\.vcdiff"/>
                 <data android:pathPattern=".*\\.VCDIFF"/>
+                <data android:pathPattern=".*\\.patch"/>
+                <data android:pathPattern=".*\\.PATCH"/>
             </intent-filter>
         </activity>
 
