@@ -30,6 +30,11 @@ import java.util.Locale
 private val SUPPORTED_PATCH_EXTENSIONS = setOf(
     "ips", "ups", "bps", "aps", "ppf", "dps", "ebp",
     "xdelta", "xdelta3", "xd", "vcdiff",
+    // "patch" is a generic extension: accepted here so a ".patch" file
+    // opened from another app reaches the app; PatcherFactory then
+    // sniffs the file header (xdelta3 magic D6 C3 C4 00) to decide
+    // the real format, instead of trusting the extension.
+    "patch",
 )
 
 fun String.isSupportedPatchFileName(): Boolean {
