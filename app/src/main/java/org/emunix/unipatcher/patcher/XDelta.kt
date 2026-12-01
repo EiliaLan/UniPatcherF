@@ -123,6 +123,41 @@ class XDelta(patch: File, rom: File, output: File, resourceProvider: ResourcePro
             "%XDZ002%", "%XDZ003%", "%XDZ004%"
         )
 
+        // xdelta3 / VCDIFF magic: 0xD6 0xC3 0xC4 0x00
+        private val MAGIC_XDELTA3 = byteArrayOf(
+            0xD6.toByte(), 0xC3.toByte(), 0xC4.toByte(), 0x00
+        )
+
+        /**
+         * Detect an xdelta patch by its file header, regardless of the
+         * file extension. Returns true for xdelta3 (magic D6 C3 C4 00)
+         * and for xdelta1 (ASCII magics like "%XDELTA%").
+         * Returns false on short / unreadable files so callers can fall
+         * back to extension-based detection.
+         */
+        fun isXDeltaPatch(file: File): Boolean {
+            return try {
+                FileInputStream(file).use { stream ->
+                    val header = ByteArray(8)
+                    val read = stream.read(header)
+                    if (read >= MAGIC_XDELTA3.size &&
+                        header.copyOfRange(0, MAGIC_XDELTA3.size)
+                            .contentEquals(MAGIC_XDELTA3)
+                    ) {
+                        return true
+                    }
+                    if (read >= 8) {
+                        for (xdelta1 in MAGIC_XDELTA1) {
+                            if (header.contentEquals(xdelta1.toByteArray())) return true
+                        }
+                    }
+                    false
+                }
+            } catch (e: IOException) {
+                false
+            }
+        }
+
         private const val NO_ERROR = 0
         private const val ERR_UNABLE_OPEN_PATCH = -5001
         private const val ERR_UNABLE_OPEN_ROM = -5002
