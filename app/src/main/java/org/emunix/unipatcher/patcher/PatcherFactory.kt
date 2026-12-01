@@ -33,6 +33,12 @@ class PatcherFactory @Inject constructor(
 ) {
 
     fun createPatcher(patch: File, rom: File, output: File): Patcher {
+        // Sniff the file header first: a patch whose first bytes are the
+        // xdelta3 magic (D6 C3 C4 00) or an xdelta1 magic is an xdelta
+        // patch whatever its extension is (e.g. a custom ".patch" file).
+        if (XDelta.isXDeltaPatch(patch)) {
+            return XDelta(patch, rom, output, resourceProvider, fileUtils)
+        }
         return when (fileUtils.getExtension(patch.name).lowercase(Locale.getDefault())) {
             "ips" -> IPS(patch, rom, output, resourceProvider, fileUtils)
             "ups" -> UPS(patch, rom, output, resourceProvider, fileUtils)
