@@ -22,6 +22,7 @@ package org.emunix.unipatcher.ui.main
 
 object MainRoutes {
 
+    const val FUSHIGI = "fushigi"
     const val APPLY_PATCH = "apply_patch"
     const val CREATE_PATCH = "create_patch"
     const val SMD_FIX_CHECKSUM = "smd_fix_checksum"

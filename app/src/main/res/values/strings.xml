@@ -199,4 +199,19 @@
     <string name="cancel">Cancel</string>
     <string name="output_file_name_title">Enter file name</string>
     <string name="output_file_name_save">Save</string>
+    <string name="nav_fushigi">Fushigi</string>
+    <string name="fushigi_title">Fushigi</string>
+    <string name="fushigi_subtitle">Pick a game image and everything else is automatic.</string>
+    <string name="fushigi_select_iso">Select game image</string>
+    <string name="fushigi_start">Start patching</string>
+    <string name="fushigi_unknown_game">This image is not recognized.</string>
+    <string name="fushigi_error">Something went wrong.</string>
+    <string name="fushigi_log_identifying">Identifying the game…</string>
+    <string name="fushigi_log_identified">Game identified. Ready to patch.</string>
+    <string name="fushigi_log_downloading">Downloading the patch…</string>
+    <string name="fushigi_log_copying">Copying the image…</string>
+    <string name="fushigi_log_preparing">Preparing the image…</string>
+    <string name="fushigi_log_patching">Applying the patch…</string>
+    <string name="fushigi_log_saving">Saving the result…</string>
+    <string name="fushigi_log_done">Done.</string>
 </resources>

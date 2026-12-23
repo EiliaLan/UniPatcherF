@@ -105,6 +105,7 @@ import org.emunix.unipatcher.utils.PendingPatch
 import org.emunix.unipatcher.viewmodels.ActionIsRunningViewModel
 import org.emunix.unipatcher.viewmodels.ApplyPatchViewModel
 import org.emunix.unipatcher.viewmodels.CreatePatchViewModel
+import org.emunix.unipatcher.viewmodels.FushigiViewModel
 import org.emunix.unipatcher.viewmodels.SmdFixChecksumViewModel
 import org.emunix.unipatcher.viewmodels.SnesSmcHeaderViewModel
 import kotlin.random.Random
@@ -317,6 +318,13 @@ fun MainScreen(
                                 .fillMaxSize()
                                 .padding(padding),
                         ) {
+                            composable(MainRoutes.FUSHIGI) {
+                                val viewModel = hiltViewModel<FushigiViewModel>()
+                                FushigiScreen(
+                                    viewModel = viewModel,
+                                    registerRunAction = registerRunAction,
+                                )
+                            }
                             composable(MainRoutes.APPLY_PATCH) {
                                 val viewModel = hiltViewModel<ApplyPatchViewModel>()
                                 ApplyPatchScreen(
@@ -513,6 +521,14 @@ private fun DrawerContent(
             Spacer(Modifier.height(8.dp))
 
             NavigationDrawerItem(
+                label = { Text(stringResource(R.string.nav_fushigi)) },
+                selected = currentRoute == MainRoutes.FUSHIGI,
+                onClick = { onActionClick(MainRoutes.FUSHIGI) },
+                icon = { Icon(painterResource(R.drawable.ic_healing), contentDescription = null) },
+                shape = itemShape,
+                modifier = Modifier.padding(end = 8.dp),
+            )
+            NavigationDrawerItem(
                 label = { Text(stringResource(R.string.nav_apply_patch)) },
                 selected = currentRoute == MainRoutes.APPLY_PATCH,
                 onClick = { onActionClick(MainRoutes.APPLY_PATCH) },
@@ -610,6 +626,7 @@ private fun DrawerContent(
 
 private fun titleForRoute(route: String?): Int {
     return when (route) {
+        MainRoutes.FUSHIGI -> R.string.nav_fushigi
         MainRoutes.CREATE_PATCH -> R.string.nav_create_patch
         MainRoutes.SMD_FIX_CHECKSUM -> R.string.nav_smd_fix_checksum
         MainRoutes.SNES_SMC_HEADER -> R.string.nav_snes_add_del_smc_header
