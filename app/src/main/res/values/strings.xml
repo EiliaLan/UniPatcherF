@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">UNIPatcherF</string>
+    <string name="app_name">UniPatcherFushigi</string>
     <!-- Main activity -->
     <string name="main_activity_rom_file">ROM file</string>
     <string name="main_activity_patch_file">Patch file</string>
@@ -199,8 +199,8 @@
     <string name="cancel">Cancel</string>
     <string name="output_file_name_title">Enter file name</string>
     <string name="output_file_name_save">Save</string>
-    <string name="nav_fushigi">不思议汉化</string>
-    <string name="fushigi_title">不思议汉化</string>
+    <string name="nav_fushigi">不思议汉化组专用</string>
+    <string name="fushigi_title">不思议汉化组专用</string>
     <string name="fushigi_subtitle">选择原版游戏镜像文件，补丁自动获取并完成汉化。</string>
     <string name="fushigi_select_iso">选择游戏镜像文件</string>
     <string name="fushigi_start">开始打补丁</string>
