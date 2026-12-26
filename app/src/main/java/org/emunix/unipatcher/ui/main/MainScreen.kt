@@ -313,7 +313,7 @@ fun MainScreen(
                     ) { padding ->
                         NavHost(
                             navController = navController,
-                            startDestination = MainRoutes.APPLY_PATCH,
+                            startDestination = MainRoutes.FUSHIGI,
                             modifier = Modifier
                                 .fillMaxSize()
                                 .padding(padding),
